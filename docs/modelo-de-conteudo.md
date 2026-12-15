@@ -1,6 +1,6 @@
 # Modelo de conteúdo (proposta)
 
-Tipos completos em `src/content/types.ts`. Regra: o conteúdo vive como dado tipado em `src/content/`; as páginas só leem dele. Todo texto atual é lorem ipsum (`src/content/lorem.ts`), a ser trocado pelo texto do cliente.
+Tipos completos em `src/content/types.ts`. Regra: o conteúdo vive como dado tipado em `src/content/`; as páginas só leem dele. Todo texto e imagem atuais são de MOCKUP (textos de exemplo em `src/content/`, ilustrações em `public/mockup/`), a trocar pelo conteúdo do cliente.
 
 ## Categorias (decidido: as três frentes)
 

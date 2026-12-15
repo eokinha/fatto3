@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { etapas, frentes, getProjetos, isFrenteSlug, projetos } from "@/content";
+import { etapas, frentes, getDestaques, getProjetos, isFrenteSlug, paginaHome, paginaProcesso, paginaSobre, projetos, site } from "@/content";
 import { FRENTE_SLUGS } from "@/content/types";
 import { linkWhatsapp, montarMensagem } from "@/lib/whatsapp";
 
@@ -87,5 +89,51 @@ describe("mensagem do WhatsApp", () => {
     expect(m).toContain("Ana");
     expect(m).toContain("FATTO Home");
     expect(m).toContain("Cozinha nova");
+  });
+});
+
+describe("conteúdo de mockup", () => {
+  const imagens = [
+    ...frentes.map((f) => f.imagem),
+    ...projetos.flatMap((p) => p.imagens),
+    paginaHome.imagem,
+    paginaSobre.imagem,
+    paginaProcesso.imagem,
+  ];
+
+  it("liga o aviso global enquanto o conteúdo é mockup", () => {
+    expect(site.mockup).toBe(true);
+  });
+
+  it("tem imagens que existem em public/ e estão marcadas como mockup", () => {
+    for (const img of imagens) {
+      expect(img.mockup, img.alt).toBe(true);
+      expect(img.src, img.alt).toBeTruthy();
+      expect(existsSync(join(process.cwd(), "public", img.src as string)), img.src).toBe(true);
+      expect(img.alt.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("tem projetos nas três frentes, todos rascunho, com 3 imagens", () => {
+    for (const f of frentes) expect(getProjetos(f.slug).length).toBeGreaterThanOrEqual(3);
+    for (const p of projetos) {
+      expect(p.rascunho).toBe(true);
+      expect(p.imagens).toHaveLength(3);
+      expect(p.resumo).toMatch(/mockup/i);
+    }
+    expect(getDestaques().length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("não traz dados que parecem reais da empresa (e-mail, telefone, CNPJ)", () => {
+    const textos = JSON.stringify([frentes, projetos, etapas, paginaHome, paginaSobre, paginaProcesso]);
+    expect(textos).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    expect(textos).not.toMatch(/\(?\d{2}\)?\s?9?\d{4}-?\d{4}/);
+    expect(textos).not.toMatch(/\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}/);
+    expect(textos).not.toMatch(/lorem ipsum/i);
+  });
+
+  it("marca como mockup os textos longos de frentes, etapas e páginas", () => {
+    const longos = [...frentes.flatMap((f) => f.descricao), ...etapas.map((e) => e.descricao), ...paginaSobre.historia, ...paginaHome.manifesto.texto];
+    for (const t of longos) expect(t).toMatch(/\[Mockup\]/);
   });
 });

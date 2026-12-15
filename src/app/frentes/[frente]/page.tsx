@@ -34,7 +34,7 @@ export default async function FrentePage({ params }: Props) {
         <h1 className="max-w-4xl font-serif text-5xl font-light leading-[1.05] md:text-7xl">{frente.resumo}</h1>
       </section>
 
-      <ImagemProjeto imagem={{ alt: `${frente.nome}, aguardando fotografia` }} proporcao="aspect-[4/3] md:aspect-[21/9]" tom={indice} prioridade />
+      <ImagemProjeto imagem={frente.imagem} proporcao="aspect-[4/3] md:aspect-[21/9]" tom={indice} prioridade />
 
       {/* Texto em duas colunas: rótulo à esquerda, conteúdo à direita */}
       <section className={`${wrap} grid gap-10 pt-24 md:grid-cols-12`}>

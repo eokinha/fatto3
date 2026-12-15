@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SeloMockup } from "@/components/aviso-mockup";
 import { ImagemProjeto } from "@/components/imagem-projeto";
 import { TituloPagina } from "@/components/titulo-secao";
 import { getFrente, getProjeto, projetos } from "@/content";
@@ -28,6 +29,12 @@ export default async function ProjetoPage({ params }: Props) {
         {projeto.resumo}
       </TituloPagina>
 
+      {projeto.rascunho && (
+        <p className="mx-auto mb-8 flex max-w-[1360px] items-center gap-4 px-6 text-sm text-muted md:px-12">
+          <SeloMockup /> Projeto de exemplo, fictício. Textos e imagens provisórios.
+        </p>
+      )}
+
       <div className="mx-auto max-w-[1360px] px-6 md:px-12">
         <ImagemProjeto imagem={projeto.imagens[0]} proporcao="aspect-[16/9]" prioridade />
       </div>
@@ -51,7 +58,7 @@ export default async function ProjetoPage({ params }: Props) {
       {projeto.imagens.length > 1 && (
         <div className="mx-auto mt-16 grid max-w-[1360px] gap-12 px-6 sm:grid-cols-2 md:px-12">
           {projeto.imagens.slice(1).map((img, i) => (
-            <ImagemProjeto key={i} imagem={img} proporcao="aspect-[4/3]" />
+            <ImagemProjeto key={i} imagem={img} proporcao="aspect-[4/3]" tom={i + 1} />
           ))}
         </div>
       )}

@@ -4,7 +4,7 @@ Site institucional da FATTO (design e arquitetura), com três frentes: **HOME** 
 
 Stack: Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Vitest.
 
-> Estado: **fases 1 e 2** (rotas, modelo de conteúdo e base). Textos são lorem ipsum, fotos são blocos neutros e os projetos são exemplos. Sem push e sem deploy: o deploy fica para o time.
+> Estado: site completo com **conteúdo de MOCKUP**: textos de exemplo, 12 projetos fictícios e ilustrações provisórias, todos marcados como mockup. Nada é conteúdo real do cliente.
 
 ## Como rodar
 
@@ -49,8 +49,9 @@ Rotas, modelo de conteúdo, dúvidas em aberto e o protótipo visual (referênci
 2. Etapas do processo: `src/content/processo.ts`
 3. Projetos: `src/content/projetos.ts` (um objeto por projeto; coloque as fotos em `public/projetos/<slug>/` e preencha `imagens[].src`). Troque `rascunho` para `false` quando o texto e as fotos forem definitivos: só então o projeto entra no sitemap e perde o `noindex`.
 4. Redes sociais do rodapé: `src/content/site.ts`, lista `redes` (vazia hoje). Cada item é `{ rede, url }`.
-5. Textos provisórios: `src/content/lorem.ts`. Substitua pelo texto do cliente nos arquivos acima.
-6. Páginas legais (`/privacidade`, `/cookies`): rascunho em `src/app/privacidade/page.tsx` e `src/app/cookies/page.tsx`. Dados da empresa a preencher em `DADOS_PENDENTES` (`src/components/pagina-legal.tsx`). **Precisam de revisão jurídica antes de publicar.**
+5. Textos de Home, Sobre e Processo: `src/content/paginas.ts`.
+6. **Mockup**: as imagens provisórias ficam em `public/mockup/` (geradas por `node scripts/gerar-mockups.mjs`, ilustrações esquemáticas, não são fotos). Quando o conteúdo do cliente entrar, troque textos e imagens e ponha `mockup: false` em `src/content/site.ts` para tirar a faixa de aviso do topo. Apague `public/mockup/` e o script quando nenhum conteúdo apontar para eles.
+7. Páginas legais (`/privacidade`, `/cookies`): rascunho em `src/app/privacidade/page.tsx` e `src/app/cookies/page.tsx`. Dados da empresa a preencher em `DADOS_PENDENTES` (`src/components/pagina-legal.tsx`). **Precisam de revisão jurídica antes de publicar.**
 
 ## Variáveis de ambiente
 

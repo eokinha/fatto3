@@ -3,6 +3,8 @@ import type { Site } from "./types";
 export const site: Site = {
   nome: "FATTO",
   descricao: "Design e arquitetura: móveis planejados, interiores e mobiliário especial.",
+  // Textos e imagens atuais são de MOCKUP. Passar para false só quando o conteúdo do cliente entrar.
+  mockup: true,
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
   // Vazio = não aparece no site. O WhatsApp vem da variável de ambiente
   // NEXT_PUBLIC_WHATSAPP_NUMBER (só dígitos, com país e DDD, ex.: 5511999999999).

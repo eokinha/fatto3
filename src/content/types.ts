@@ -20,6 +20,8 @@ export type Frente = {
   descricao: string[];
   /** O que a frente entrega (lista curta, texto da equipe). */
   servicos: string[];
+  /** Imagem de abertura da página da frente e do card da Home. */
+  imagem: Imagem;
 };
 
 export type Imagem = {
@@ -29,6 +31,8 @@ export type Imagem = {
   largura?: number;
   altura?: number;
   legenda?: string;
+  /** true = imagem provisória (ilustração de mockup). Mostra o selo MOCKUP. */
+  mockup?: boolean;
 };
 
 export type FichaItem = { rotulo: string; valor: string };
@@ -67,6 +71,11 @@ export type LinkSocial = { rede: string; url: string };
 export type Site = {
   nome: string;
   descricao: string;
+  /**
+   * true enquanto textos e imagens forem de mockup: mostra a faixa de aviso
+   * em todas as páginas. Só vira false quando o conteúdo do cliente entrar.
+   */
+  mockup: boolean;
   /** URL pública, sem barra final. Vem de NEXT_PUBLIC_SITE_URL. */
   url: string;
   contato: {
@@ -76,4 +85,25 @@ export type Site = {
     endereco?: string;
   };
   redes: LinkSocial[];
+};
+
+/** Texto e imagem das páginas que não são listas (Home, Sobre, Processo). */
+export type PaginaHome = {
+  eyebrow: string;
+  intro: string;
+  imagem: Imagem;
+  manifesto: { rotulo: string; texto: string[] };
+};
+
+export type PaginaSobre = {
+  titulo: string;
+  imagem: Imagem;
+  historia: string[];
+  principios: { titulo: string; texto: string }[];
+};
+
+export type PaginaProcesso = {
+  titulo: string;
+  intro: string;
+  imagem: Imagem;
 };

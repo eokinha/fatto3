@@ -6,6 +6,7 @@ import { FRENTE_SLUGS } from "./types";
 
 export { site, navegacao, legal } from "./site";
 export { frentes, projetos, etapas };
+export { paginaHome, paginaSobre, paginaProcesso } from "./paginas";
 
 export function isFrenteSlug(valor: string): valor is FrenteSlug {
   return (FRENTE_SLUGS as readonly string[]).includes(valor);

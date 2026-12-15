@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import { CtaOrcamento } from "@/components/cta-orcamento";
 import { TituloPagina } from "@/components/titulo-secao";
-import { etapas } from "@/content";
+import { ImagemProjeto } from "@/components/imagem-projeto";
+import { etapas, paginaProcesso } from "@/content";
 
 export const metadata: Metadata = { title: "Processo", description: "As oito etapas do processo FATTO, do briefing ao pós-venda." };
 
 export default function ProcessoPage() {
   return (
     <>
-      <TituloPagina eyebrow="PROCESSO" titulo="Do briefing ao pós-venda" />
+      <TituloPagina eyebrow="PROCESSO" titulo={paginaProcesso.titulo}>
+        {paginaProcesso.intro}
+      </TituloPagina>
+      <div className="mx-auto mb-20 max-w-[1360px] px-6 md:px-12">
+        <ImagemProjeto imagem={paginaProcesso.imagem} proporcao="aspect-[21/9]" tom={2} />
+      </div>
       <ol className="mx-auto max-w-[1360px] divide-y divide-line border-y border-line px-6 md:px-12">
         {etapas.map((e) => (
           <li key={e.slug} id={e.slug} className="grid gap-4 py-10 md:grid-cols-12 md:gap-12">

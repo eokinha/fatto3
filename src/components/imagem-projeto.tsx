@@ -18,8 +18,16 @@ export function ImagemProjeto({
   tom?: number;
 }) {
   const fundo = TONS[tom % TONS.length];
+  const selo = imagem.mockup ? (
+    <span className="pointer-events-none absolute left-3 top-3 bg-background/90 px-2 py-1 text-[10px] tracking-[0.2em] text-foreground">MOCKUP</span>
+  ) : null;
+
   if (!imagem.src) {
-    return <div role="img" aria-label={imagem.alt} className={`${proporcao} w-full ${fundo}`} />;
+    return (
+      <div role="img" aria-label={imagem.alt} className={`relative ${proporcao} w-full ${fundo}`}>
+        {selo}
+      </div>
+    );
   }
   return (
     <div className={`relative ${proporcao} w-full overflow-hidden ${fundo}`}>
@@ -30,7 +38,10 @@ export function ImagemProjeto({
         sizes="(min-width: 768px) 50vw, 100vw"
         className="object-cover"
         priority={prioridade}
+        // Os mockups são SVG (já leves); o otimizador do Next não processa SVG.
+        unoptimized={imagem.src.endsWith(".svg")}
       />
+      {selo}
     </div>
   );
 }
