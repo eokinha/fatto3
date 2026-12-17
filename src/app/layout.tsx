@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Newsreader } from "next/font/google";
-import { AvisoMockup } from "@/components/aviso-mockup";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/content";
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Ir para o conteúdo
         </a>
-        <AvisoMockup />
         <Header />
         <main id="conteudo" className="flex-1">
           {children}

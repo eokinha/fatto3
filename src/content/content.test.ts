@@ -92,7 +92,7 @@ describe("mensagem do WhatsApp", () => {
   });
 });
 
-describe("conteúdo de mockup", () => {
+describe("conteúdo provisório do site", () => {
   const imagens = [
     ...frentes.map((f) => f.imagem),
     ...projetos.flatMap((p) => p.imagens),
@@ -108,11 +108,25 @@ describe("conteúdo de mockup", () => {
     expect(textos).not.toMatch(/FATTO(?!3)/);
   });
 
-  it("liga o aviso global enquanto o conteúdo é mockup", () => {
-    expect(site.mockup).toBe(true);
+  it("não mostra texto de mockup, exemplo ou rascunho de conteúdo nos dados do site", () => {
+    // O marcador interno `mockup` (registro de foto de banco de imagens) não é texto visível.
+    const visivel = JSON.stringify([site, frentes, projetos, etapas, paginaHome, paginaSobre, paginaProcesso], (k, v) => (k === "mockup" ? undefined : v));
+    expect(visivel).not.toMatch(/mockup|exemplo|fictíci|provisóri|banco de imagens|aqui entrar|a definir|a ser trocad|lorem/i);
   });
 
-  it("tem imagens que existem em public/ e estão marcadas como mockup", () => {
+  it("não tem selo nem aviso de mockup nos componentes e páginas", () => {
+    const pastas = ["src/app", "src/components"];
+    const arquivos = (dir: string): string[] =>
+      readdirSync(join(process.cwd(), dir), { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? arquivos(join(dir, e.name)) : e.name.endsWith(".tsx") ? [join(dir, e.name)] : [],
+      );
+    for (const f of pastas.flatMap(arquivos)) {
+      const texto = readFileSync(join(process.cwd(), f), "utf8");
+      expect(texto, f).not.toMatch(/mockup|de exemplo|fictíci/i);
+    }
+  });
+
+  it("tem imagens que existem em public/ e estão registradas como foto de banco de imagens", () => {
     for (const img of imagens) {
       expect(img.mockup, img.alt).toBe(true);
       expect(img.src, img.alt).toBeTruthy();
@@ -145,7 +159,6 @@ describe("conteúdo de mockup", () => {
     for (const p of projetos) {
       expect(p.rascunho).toBe(true);
       expect(p.imagens).toHaveLength(3);
-      expect(p.resumo).toMatch(/mockup/i);
     }
     expect(getDestaques().length).toBeGreaterThanOrEqual(3);
   });
@@ -158,8 +171,4 @@ describe("conteúdo de mockup", () => {
     expect(textos).not.toMatch(/lorem ipsum/i);
   });
 
-  it("marca como mockup os textos longos de frentes, etapas e páginas", () => {
-    const longos = [...frentes.flatMap((f) => f.descricao), ...etapas.map((e) => e.descricao), ...paginaSobre.historia, ...paginaHome.manifesto.texto];
-    for (const t of longos) expect(t).toMatch(/\[Mockup\]/);
-  });
 });

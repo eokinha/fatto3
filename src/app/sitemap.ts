@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const rotas = [...new Set(fixas)];
   return [
     ...rotas.map((r) => ({ url: `${site.url}${r}` })),
-    // Exemplos (rascunho) ficam fora do sitemap.
+    // Projetos em rascunho ficam fora do sitemap.
     ...projetos.filter((p) => !p.rascunho).map((p) => ({ url: `${site.url}/projetos/${p.slug}` })),
   ];
 }

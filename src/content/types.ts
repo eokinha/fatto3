@@ -31,10 +31,8 @@ export type Imagem = {
   largura?: number;
   altura?: number;
   legenda?: string;
-  /** true = imagem provisória de exemplo (foto de banco de imagens). Mostra o selo de exemplo. */
+  /** true = foto de banco de imagens, ainda não é material confirmado do cliente. Só registro, não aparece no site. */
   mockup?: boolean;
-  /** true = render 3D (o padrão é fotografia). Só muda o texto do selo. */
-  render?: boolean;
 };
 
 export type FichaItem = { rotulo: string; valor: string };
@@ -73,11 +71,6 @@ export type LinkSocial = { rede: string; url: string };
 export type Site = {
   nome: string;
   descricao: string;
-  /**
-   * true enquanto textos e imagens forem de mockup: mostra a faixa de aviso
-   * em todas as páginas. Só vira false quando o conteúdo do cliente entrar.
-   */
-  mockup: boolean;
   /** URL pública, sem barra final. Vem de NEXT_PUBLIC_SITE_URL. */
   url: string;
   contato: {

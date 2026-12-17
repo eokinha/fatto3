@@ -1,27 +1,17 @@
 import type { Frente, Imagem, Projeto } from "./types";
 
-// PROJETOS DE MOCKUP. Nenhum destes cases é um trabalho real da Fatto3: títulos, textos,
-// materiais e imagens são exemplos para validar layout, filtro e galeria. `rascunho: true`
-// mantém todos fora do sitemap e com noindex. Substituir pelos cases reais do cliente.
-// As imagens são FOTOS DE BANCO DE IMAGENS (Unsplash License), em public/fotos/, com autor e
-// link em public/fotos/CREDITOS.md. NÃO são trabalhos da Fatto3 até o cliente confirmar.
-
-const AVISO = "[Mockup] Texto de exemplo para testar o layout. Este projeto é fictício e não faz parte do portfólio real da Fatto3.";
-
-/** Arquivos que são render 3D (os demais são fotografias). */
-const RENDERS = new Set(["home-closet-do-casal-3"]);
+// PROJETOS PROVISÓRIOS. Nenhum destes cases é um trabalho real da Fatto3 confirmado: títulos, textos e
+// materiais são genéricos, só para o portfólio ter conteúdo. `rascunho: true` mantém todos fora do sitemap
+// e com noindex. As imagens são fotos de banco de imagens (Unsplash License) em public/fotos/, com autor e
+// link em public/fotos/CREDITOS.md. Substituir pelos cases e fotos reais do cliente antes de publicar.
 
 function imagens(frente: Frente["slug"], slug: string, titulo: string): Imagem[] {
-  return [1, 2, 3].map((n) => {
-    const arquivo = `${frente}-${slug}-${n}`;
-    const render = RENDERS.has(arquivo);
-    return {
-      src: `/fotos/${arquivo}.jpg`,
-      alt: `${render ? "Render 3D" : "Foto"} de exemplo de banco de imagens, ${titulo.toLowerCase()}, vista ${n}`,
-      mockup: true,
-      render,
-    };
-  });
+  return [1, 2, 3].map((n) => ({
+    src: `/fotos/${frente}-${slug}-${n}.jpg`,
+    alt: `${titulo}, vista ${n}`,
+    // true = foto de banco de imagens, ainda não é trabalho confirmado da Fatto3 (não aparece no site).
+    mockup: true,
+  }));
 }
 
 type Entrada = {
@@ -38,10 +28,10 @@ type Entrada = {
 
 const entradas: Entrada[] = [
   {
-    slug: "mockup-cozinha-integrada",
+    slug: "cozinha-integrada",
     titulo: "Cozinha integrada",
     frente: "home",
-    resumo: "[Mockup] Cozinha com marcenaria contínua e bancada ampla, aberta para a sala.",
+    resumo: "Cozinha com marcenaria contínua e bancada ampla, aberta para a sala.",
     tipologia: "Cozinha",
     escopo: "Marcenaria completa",
     materiais: ["Laminado fosco", "MDF claro", "Metal escovado"],
@@ -49,10 +39,10 @@ const entradas: Entrada[] = [
     tags: ["cozinha", "marcenaria"],
   },
   {
-    slug: "mockup-closet-do-casal",
+    slug: "closet-do-casal",
     titulo: "Closet do casal",
     frente: "home",
-    resumo: "[Mockup] Closet com módulos altos, gavetas e nichos iluminados.",
+    resumo: "Closet com módulos altos, gavetas e nichos iluminados.",
     tipologia: "Closet",
     escopo: "Marcenaria e iluminação",
     materiais: ["MDF amadeirado", "Espelho", "Perfil de alumínio"],
@@ -60,10 +50,10 @@ const entradas: Entrada[] = [
     tags: ["closet", "armário"],
   },
   {
-    slug: "mockup-home-office-sob-medida",
+    slug: "home-office-sob-medida",
     titulo: "Home office sob medida",
     frente: "home",
-    resumo: "[Mockup] Escritório em casa com bancada, estante e armários integrados.",
+    resumo: "Escritório em casa com bancada, estante e armários integrados.",
     tipologia: "Home office",
     escopo: "Marcenaria e layout",
     materiais: ["MDF claro", "Laminado", "Ferragens pretas"],
@@ -71,10 +61,10 @@ const entradas: Entrada[] = [
     tags: ["home office", "estante"],
   },
   {
-    slug: "mockup-living-com-painel",
+    slug: "living-com-painel",
     titulo: "Living com painel",
     frente: "home",
-    resumo: "[Mockup] Sala de estar com painel ripado, rack suspenso e nichos.",
+    resumo: "Sala de estar com painel ripado, rack suspenso e nichos.",
     tipologia: "Sala de estar",
     escopo: "Painel e rack",
     materiais: ["Madeira ripada", "Laminado fosco", "Fita de LED"],
@@ -82,10 +72,10 @@ const entradas: Entrada[] = [
     tags: ["sala", "painel"],
   },
   {
-    slug: "mockup-apartamento-reforma",
+    slug: "apartamento-reforma",
     titulo: "Apartamento, reforma completa",
     frente: "studio",
-    resumo: "[Mockup] Reforma de apartamento com nova planta, integração e iluminação.",
+    resumo: "Reforma de apartamento com nova planta, integração e iluminação.",
     tipologia: "Reforma residencial",
     escopo: "Projeto de arquitetura e interiores",
     materiais: ["Porcelanato", "Madeira", "Pintura mineral"],
@@ -93,10 +83,10 @@ const entradas: Entrada[] = [
     tags: ["reforma", "interiores"],
   },
   {
-    slug: "mockup-casa-de-campo-conceito",
+    slug: "casa-de-campo-conceito",
     titulo: "Casa de campo, estudo conceitual",
     frente: "studio",
-    resumo: "[Mockup] Estudo de implantação e volumetria para uma casa de campo.",
+    resumo: "Estudo de implantação e volumetria para uma casa de campo.",
     tipologia: "Residência unifamiliar",
     escopo: "Estudo preliminar",
     materiais: ["Concreto aparente", "Madeira", "Vidro"],
@@ -104,10 +94,10 @@ const entradas: Entrada[] = [
     tags: ["arquitetura", "conceito"],
   },
   {
-    slug: "mockup-escritorio-corporativo",
+    slug: "escritorio-corporativo",
     titulo: "Escritório corporativo",
     frente: "studio",
-    resumo: "[Mockup] Planta de escritório com áreas de trabalho, reunião e convivência.",
+    resumo: "Planta de escritório com áreas de trabalho, reunião e convivência.",
     tipologia: "Escritório",
     escopo: "Projeto de interiores",
     materiais: ["Carpete modular", "Vidro", "Laminado"],
@@ -115,10 +105,10 @@ const entradas: Entrada[] = [
     tags: ["corporativo", "interiores"],
   },
   {
-    slug: "mockup-loja-conceito",
+    slug: "loja-conceito",
     titulo: "Loja conceito",
     frente: "studio",
-    resumo: "[Mockup] Projeto de loja com circulação clara, vitrine e áreas de exposição.",
+    resumo: "Projeto de loja com circulação clara, vitrine e áreas de exposição.",
     tipologia: "Comercial",
     escopo: "Arquitetura e comunicação visual",
     materiais: ["Metal", "Madeira clara", "Pedra"],
@@ -126,10 +116,10 @@ const entradas: Entrada[] = [
     tags: ["comercial", "varejo"],
   },
   {
-    slug: "mockup-mesa-de-jantar",
+    slug: "mesa-de-jantar",
     titulo: "Mesa de jantar",
     frente: "design",
-    resumo: "[Mockup] Mesa em madeira maciça com tampo contínuo e pés inclinados.",
+    resumo: "Mesa em madeira maciça com tampo contínuo e pés inclinados.",
     tipologia: "Mesa",
     escopo: "Peça sob encomenda",
     materiais: ["Madeira maciça", "Óleo natural"],
@@ -137,10 +127,10 @@ const entradas: Entrada[] = [
     tags: ["mesa", "madeira"],
   },
   {
-    slug: "mockup-poltrona-modular",
+    slug: "poltrona-modular",
     titulo: "Poltrona modular",
     frente: "design",
-    resumo: "[Mockup] Poltrona com módulos que se combinam em diferentes arranjos.",
+    resumo: "Poltrona com módulos que se combinam em diferentes arranjos.",
     tipologia: "Poltrona",
     escopo: "Linha em desenvolvimento",
     materiais: ["Tecido bouclé", "Madeira", "Espuma de alta densidade"],
@@ -148,10 +138,10 @@ const entradas: Entrada[] = [
     tags: ["poltrona", "estofado"],
   },
   {
-    slug: "mockup-estante-escultural",
+    slug: "estante-escultural",
     titulo: "Estante escultural",
     frente: "design",
-    resumo: "[Mockup] Estante com prateleiras de alturas variadas, pensada como peça de destaque.",
+    resumo: "Estante com prateleiras de alturas variadas, pensada como peça de destaque.",
     tipologia: "Estante",
     escopo: "Peça de edição limitada",
     materiais: ["MDF laqueado", "Metal"],
@@ -159,10 +149,10 @@ const entradas: Entrada[] = [
     tags: ["estante", "escultura"],
   },
   {
-    slug: "mockup-aparador-suspenso",
+    slug: "aparador-suspenso",
     titulo: "Aparador suspenso",
     frente: "design",
-    resumo: "[Mockup] Aparador leve, fixado na parede, com portas de correr.",
+    resumo: "Aparador leve, fixado na parede, com portas de correr.",
     tipologia: "Aparador",
     escopo: "Peça sob medida",
     materiais: ["MDF laminado", "Metal escovado"],
@@ -176,18 +166,13 @@ export const projetos: Projeto[] = entradas.map((e) => ({
   titulo: e.titulo,
   frente: e.frente,
   resumo: e.resumo,
-  descricao: [
-    AVISO,
-    `[Mockup] Aqui entrará a descrição do projeto: ${e.tipologia.toLowerCase()}, com foco em ${e.escopo.toLowerCase()}. O texto real, com decisões de projeto e resultado, será fornecido pelo cliente.`,
-  ],
-  materiais: e.materiais.map((m) => `${m} (mockup)`),
+  descricao: [],
+  materiais: e.materiais,
   ficha: [
-    { rotulo: "Status", valor: "Mockup, projeto fictício" },
     { rotulo: "Tipologia", valor: e.tipologia },
     { rotulo: "Escopo", valor: e.escopo },
-    { rotulo: "Área", valor: "[a definir]" },
   ],
-  imagens: imagens(e.frente, e.slug.replace("mockup-", ""), e.titulo),
+  imagens: imagens(e.frente, e.slug, e.titulo),
   destaque: e.destaque,
   tags: e.tags,
   rascunho: true,
