@@ -1,7 +1,7 @@
 import type { Frente } from "./types";
 
 // TEXTOS DE MOCKUP: exemplos para validar o layout, escritos sem dados reais da empresa.
-// O cliente fornece o conteúdo final. As imagens são ilustrações provisórias (public/mockup/).
+// O cliente fornece o conteúdo final. As imagens são fotos de banco de imagens, provisórias (public/fotos/, créditos em CREDITOS.md).
 
 export const frentes: Frente[] = [
   {
@@ -14,7 +14,7 @@ export const frentes: Frente[] = [
       "[Mockup] Aqui entrará a explicação de como a frente trabalha com marcenaria, fornecedores e prazos. Por enquanto, é apenas texto de exemplo.",
     ],
     servicos: ["Móveis planejados", "Soluções residenciais"],
-    imagem: { src: "/mockup/frente-home.svg", alt: "Mockup: ilustração esquemática de móveis planejados", mockup: true },
+    imagem: { src: "/fotos/frente-home.jpg", alt: "Foto de exemplo de banco de imagens: ambiente com móveis planejados", mockup: true },
   },
   {
     slug: "studio",
@@ -26,7 +26,7 @@ export const frentes: Frente[] = [
       "[Mockup] Aqui entrará a descrição de como o Studio organiza plantas, cortes, detalhamentos e acompanhamento de obra. Por enquanto, é apenas texto de exemplo.",
     ],
     servicos: ["Arquitetura", "Interiores", "Consultoria", "Projetos"],
-    imagem: { src: "/mockup/frente-studio.svg", alt: "Mockup: ilustração esquemática de planta de arquitetura", mockup: true },
+    imagem: { src: "/fotos/frente-studio.jpg", alt: "Foto de exemplo de banco de imagens: interior de arquitetura contemporânea", mockup: true },
   },
   {
     slug: "design",
@@ -38,6 +38,6 @@ export const frentes: Frente[] = [
       "[Mockup] Aqui entrará a apresentação das linhas de produto e das parcerias de produção. Por enquanto, é apenas texto de exemplo.",
     ],
     servicos: ["Mobiliário especial", "Soluções sob medida"],
-    imagem: { src: "/mockup/frente-design.svg", alt: "Mockup: ilustração esquemática de mobiliário", mockup: true },
+    imagem: { src: "/fotos/frente-design.jpg", alt: "Foto de exemplo de banco de imagens: peça de mobiliário de design", mockup: true },
   },
 ];

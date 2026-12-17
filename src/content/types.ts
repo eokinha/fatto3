@@ -31,8 +31,10 @@ export type Imagem = {
   largura?: number;
   altura?: number;
   legenda?: string;
-  /** true = imagem provisória (ilustração de mockup). Mostra o selo MOCKUP. */
+  /** true = imagem provisória de exemplo (foto de banco de imagens). Mostra o selo de exemplo. */
   mockup?: boolean;
+  /** true = render 3D (o padrão é fotografia). Só muda o texto do selo. */
+  render?: boolean;
 };
 
 export type FichaItem = { rotulo: string; valor: string };

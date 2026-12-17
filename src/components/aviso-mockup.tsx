@@ -5,7 +5,7 @@ export function AvisoMockup() {
   if (!site.mockup) return null;
   return (
     <div role="note" className="sticky top-0 z-30 bg-foreground px-6 py-2 text-center text-[11px] tracking-[0.2em] text-background">
-      MOCKUP · TEXTOS E IMAGENS PROVISÓRIOS DE EXEMPLO, NÃO SÃO CONTEÚDO DO CLIENTE
+      MOCKUP · TEXTOS E FOTOS DE EXEMPLO (BANCO DE IMAGENS), NÃO SÃO CONTEÚDO DO CLIENTE
     </div>
   );
 }

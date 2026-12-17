@@ -19,7 +19,9 @@ export function ImagemProjeto({
 }) {
   const fundo = TONS[tom % TONS.length];
   const selo = imagem.mockup ? (
-    <span className="pointer-events-none absolute left-3 top-3 bg-background/90 px-2 py-1 text-[10px] tracking-[0.2em] text-foreground">MOCKUP</span>
+    <span className="pointer-events-none absolute left-3 top-3 bg-background/90 px-2 py-1 text-[10px] tracking-[0.2em] text-foreground">
+      {imagem.render ? "RENDER DE EXEMPLO" : "FOTO DE EXEMPLO"}
+    </span>
   ) : null;
 
   if (!imagem.src) {
@@ -38,8 +40,6 @@ export function ImagemProjeto({
         sizes="(min-width: 768px) 50vw, 100vw"
         className="object-cover"
         priority={prioridade}
-        // Os mockups são SVG (já leves); o otimizador do Next não processa SVG.
-        unoptimized={imagem.src.endsWith(".svg")}
       />
       {selo}
     </div>

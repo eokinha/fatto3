@@ -6,7 +6,7 @@ Protótipo clicável = o próprio projeto Next.js. Páginas principais para aval
 - `/frentes/studio` (página de frente; `/frentes/home` e `/frentes/design` usam o mesmo molde)
 
 Rodar: `npm install && npm run dev` e abrir http://localhost:3000.
-Fotos são ilustrações esquemáticas de mockup (`public/mockup/`, com selo MOCKUP) e, sem `src`, blocos neutros (`ImagemProjeto`, 3 tons). Textos são exemplos marcados como mockup. Nada de logo, redes ou fotos inventados.
+Imagens são fotos de banco de imagens como exemplo (`public/fotos/`, selo "FOTO DE EXEMPLO", créditos em `public/fotos/CREDITOS.md`) e, sem `src`, blocos neutros (`ImagemProjeto`, 3 tons). Textos são exemplos marcados como mockup. Nada de logo, redes ou fotos inventados.
 
 ## Análise das referências (observações próprias, nada copiado)
 

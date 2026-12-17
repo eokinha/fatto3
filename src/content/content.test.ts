@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { etapas, frentes, getDestaques, getProjetos, isFrenteSlug, paginaHome, paginaProcesso, paginaSobre, projetos, site } from "@/content";
@@ -112,6 +112,25 @@ describe("conteúdo de mockup", () => {
       expect(existsSync(join(process.cwd(), "public", img.src as string)), img.src).toBe(true);
       expect(img.alt.length).toBeGreaterThan(10);
     }
+  });
+
+  it("usa só fotos de public/fotos/ e cada uma tem crédito (autor e link) em CREDITOS.md", () => {
+    const creditos = readFileSync(join(process.cwd(), "public", "fotos", "CREDITOS.md"), "utf8");
+    expect(creditos).toMatch(/unsplash/i);
+    expect(creditos).toMatch(/não são/i);
+    for (const img of imagens) {
+      expect(img.src, img.alt).toMatch(/^\/fotos\/[\w-]+\.jpg$/);
+      const arquivo = (img.src as string).replace("/fotos/", "");
+      const linha = creditos.split("\n").find((l) => l.includes(arquivo));
+      expect(linha, `sem crédito para ${arquivo}`).toBeTruthy();
+      expect(linha, arquivo).toMatch(/https:\/\/unsplash\.com\/photos\//);
+    }
+  });
+
+  it("não deixa arquivo de public/fotos/ sem uso nem sem crédito", () => {
+    const usados = new Set(imagens.map((i) => (i.src as string).replace("/fotos/", "")));
+    const jpgs = readdirSync(join(process.cwd(), "public", "fotos")).filter((f) => f.endsWith(".jpg"));
+    for (const f of jpgs) expect(usados.has(f), `sem uso: ${f}`).toBe(true);
   });
 
   it("tem projetos nas três frentes, todos rascunho, com 3 imagens", () => {
