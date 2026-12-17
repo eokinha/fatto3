@@ -6,19 +6,19 @@ import type { PaginaHome, PaginaProcesso, PaginaSobre } from "./types";
 
 export const paginaHome: PaginaHome = {
   eyebrow: "DESIGN E ARQUITETURA",
-  intro: "[Mockup] Frase de apresentação da FATTO: móveis planejados, interiores e mobiliário especial. Texto de exemplo, a ser trocado pelo texto do cliente.",
+  intro: "[Mockup] Frase de apresentação da Fatto3: móveis planejados, interiores e mobiliário especial. Texto de exemplo, a ser trocado pelo texto do cliente.",
   imagem: { src: "/fotos/abertura.jpg", alt: "Foto de exemplo de banco de imagens: sala de estar com marcenaria e luz natural", mockup: true },
   manifesto: {
-    rotulo: "O ESTILO FATTO",
+    rotulo: "O ESTILO FATTO3",
     texto: [
-      "[Mockup] Espaço para o manifesto da marca: o que a FATTO acredita sobre morar bem, sobre materiais e sobre cuidado com o detalhe.",
+      "[Mockup] Espaço para o manifesto da marca: o que a Fatto3 acredita sobre morar bem, sobre materiais e sobre cuidado com o detalhe.",
       "[Mockup] Este parágrafo é só um exemplo de como o texto vai aparecer na página. A redação final será do cliente.",
     ],
   },
 };
 
 export const paginaSobre: PaginaSobre = {
-  titulo: "A marca FATTO",
+  titulo: "A marca Fatto3",
   imagem: { src: "/fotos/sobre.jpg", alt: "Foto de exemplo de banco de imagens: ferramentas de marcenaria organizadas na parede de uma oficina", mockup: true },
   historia: [
     "[Mockup] Aqui entrará a história da marca: como começou, o que a move e como as três frentes se complementam. Este texto é um exemplo e não descreve a empresa real.",
@@ -33,6 +33,6 @@ export const paginaSobre: PaginaSobre = {
 
 export const paginaProcesso: PaginaProcesso = {
   titulo: "Do briefing ao pós-venda",
-  intro: "[Mockup] Resumo de como a FATTO conduz um projeto em oito etapas. Texto de exemplo, a ser trocado pelo texto do cliente.",
+  intro: "[Mockup] Resumo de como a Fatto3 conduz um projeto em oito etapas. Texto de exemplo, a ser trocado pelo texto do cliente.",
   imagem: { src: "/fotos/processo.jpg", alt: "Foto de exemplo de banco de imagens: mãos desenhando uma planta sobre a mesa de projeto", mockup: true },
 };

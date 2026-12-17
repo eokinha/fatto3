@@ -6,7 +6,7 @@ import type { Frente } from "./types";
 export const frentes: Frente[] = [
   {
     slug: "home",
-    nome: "FATTO HOME",
+    nome: "Fatto3 Home",
     resumo: "Móveis planejados e soluções residenciais.",
     descricao: [
       "[Mockup] A frente Home cuida do interior da casa: cozinhas, closets, home offices e áreas de estar pensados para a rotina de quem vive nelas. Este texto é um exemplo para testar o layout.",
@@ -18,7 +18,7 @@ export const frentes: Frente[] = [
   },
   {
     slug: "studio",
-    nome: "FATTO STUDIO",
+    nome: "Fatto3 Studio",
     resumo: "Arquitetura, interiores, consultoria e projetos.",
     descricao: [
       "[Mockup] A frente Studio reúne arquitetura e interiores: do primeiro estudo de ocupação do espaço ao projeto executivo. Este texto é um exemplo para testar o layout.",
@@ -30,7 +30,7 @@ export const frentes: Frente[] = [
   },
   {
     slug: "design",
-    nome: "FATTO DESIGN",
+    nome: "Fatto3 Design",
     resumo: "Mobiliário e soluções especiais.",
     descricao: [
       "[Mockup] A frente Design desenvolve mobiliário e peças especiais, de edição limitada ou feitas sob encomenda. Este texto é um exemplo para testar o layout.",

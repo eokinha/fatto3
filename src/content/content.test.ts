@@ -101,6 +101,13 @@ describe("conteúdo de mockup", () => {
     paginaProcesso.imagem,
   ];
 
+  it("usa o nome de marca Fatto3 (com o 3) no site, nas frentes e nos textos", () => {
+    expect(site.nome).toBe("Fatto3");
+    for (const f of frentes) expect(f.nome).toMatch(/^Fatto3 /);
+    const textos = JSON.stringify([site, frentes, projetos, paginaHome, paginaSobre, paginaProcesso]);
+    expect(textos).not.toMatch(/FATTO(?!3)/);
+  });
+
   it("liga o aviso global enquanto o conteúdo é mockup", () => {
     expect(site.mockup).toBe(true);
   });

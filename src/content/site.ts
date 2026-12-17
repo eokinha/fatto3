@@ -1,7 +1,7 @@
 import type { Site } from "./types";
 
 export const site: Site = {
-  nome: "FATTO",
+  nome: "Fatto3",
   descricao: "Design e arquitetura: móveis planejados, interiores e mobiliário especial.",
   // Textos e imagens atuais são de MOCKUP. Passar para false só quando o conteúdo do cliente entrar.
   mockup: true,

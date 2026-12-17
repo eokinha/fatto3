@@ -32,11 +32,11 @@ export default function PrivacidadePage() {
       <h2>O que acontece com os dados do formulário</h2>
       <p>
         Ao clicar em enviar, o navegador do visitante monta a mensagem e abre o <strong>WhatsApp</strong> com o texto pronto. Os dados <strong>ficam
-        apenas no WhatsApp</strong>: o site não os recebe, não os armazena e não os repassa a terceiros. A mensagem só é enviada à FATTO se o visitante
+        apenas no WhatsApp</strong>: o site não os recebe, não os armazena e não os repassa a terceiros. A mensagem só é enviada à Fatto3 se o visitante
         confirmar o envio dentro do WhatsApp. Esse envio passa a seguir os termos e a política de privacidade do WhatsApp (Meta), que são independentes
         desta política.
       </p>
-      <p>A FATTO usa a conversa recebida para responder ao pedido de orçamento e dar andamento ao atendimento. [Confirmar com o jurídico a base legal e o prazo de guarda das conversas.]</p>
+      <p>A Fatto3 usa a conversa recebida para responder ao pedido de orçamento e dar andamento ao atendimento. [Confirmar com o jurídico a base legal e o prazo de guarda das conversas.]</p>
 
       <h2>Cookies e análise de acesso</h2>
       <p>
@@ -54,7 +54,7 @@ export default function PrivacidadePage() {
       <h2>Direitos do titular</h2>
       <p>
         A Lei Geral de Proteção de Dados (Lei 13.709/2018) prevê direitos como confirmação de tratamento, acesso, correção, eliminação e informação sobre
-        compartilhamento. Para exercê-los em relação a dados que a FATTO tenha recebido pelo WhatsApp, escreva para {d.contatoPrivacidade}.
+        compartilhamento. Para exercê-los em relação a dados que a Fatto3 tenha recebido pelo WhatsApp, escreva para {d.contatoPrivacidade}.
       </p>
 
       <h2>Alterações</h2>

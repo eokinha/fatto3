@@ -1,5 +1,5 @@
 /**
- * Modelo de conteúdo do site FATTO.
+ * Modelo de conteúdo do site Fatto3.
  *
  * Regra: todo conteúdo editorial vive em `src/content/` como dados tipados.
  * As páginas só leem desses dados. Trocar o armazenamento (CMS, Supabase)
@@ -12,7 +12,7 @@ export type FrenteSlug = (typeof FRENTE_SLUGS)[number];
 
 export type Frente = {
   slug: FrenteSlug;
-  /** Nome de marca, ex.: "FATTO HOME". */
+  /** Nome de marca, ex.: "Fatto3 Home". */
   nome: string;
   /** Uma linha, usada em cards e metadata. */
   resumo: string;

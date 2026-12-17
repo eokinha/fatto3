@@ -4,7 +4,7 @@ import { TituloPagina } from "@/components/titulo-secao";
 import { ImagemProjeto } from "@/components/imagem-projeto";
 import { etapas, paginaProcesso } from "@/content";
 
-export const metadata: Metadata = { title: "Processo", description: "As oito etapas do processo FATTO, do briefing ao pós-venda." };
+export const metadata: Metadata = { title: "Processo", description: "As oito etapas do processo Fatto3, do briefing ao pós-venda." };
 
 export default function ProcessoPage() {
   return (

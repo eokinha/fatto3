@@ -12,7 +12,7 @@ export default function Home() {
       {/* Abertura: título editorial + foto em largura total (as 4 referências abrem com foto grande) */}
       <section className={`${wrap} pb-14 pt-20 md:pt-32`}>
         <p className="mb-8 text-[11px] tracking-[0.3em] text-muted">{paginaHome.eyebrow}</p>
-        <h1 className="max-w-5xl font-serif text-6xl font-light leading-[1.02] md:text-8xl">FATTO</h1>
+        <h1 className="max-w-5xl font-serif text-6xl font-light leading-[1.02] md:text-8xl">Fatto3</h1>
         <p className="mt-10 max-w-xl text-lg text-muted">{paginaHome.intro}</p>
       </section>
       <ImagemProjeto imagem={paginaHome.imagem} proporcao="aspect-[4/3] md:aspect-[21/9]" tom={1} prioridade />

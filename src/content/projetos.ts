@@ -1,12 +1,12 @@
 import type { Frente, Imagem, Projeto } from "./types";
 
-// PROJETOS DE MOCKUP. Nenhum destes cases é um trabalho real da FATTO: títulos, textos,
+// PROJETOS DE MOCKUP. Nenhum destes cases é um trabalho real da Fatto3: títulos, textos,
 // materiais e imagens são exemplos para validar layout, filtro e galeria. `rascunho: true`
 // mantém todos fora do sitemap e com noindex. Substituir pelos cases reais do cliente.
 // As imagens são FOTOS DE BANCO DE IMAGENS (Unsplash License), em public/fotos/, com autor e
-// link em public/fotos/CREDITOS.md. NÃO são trabalhos da FATTO até o cliente confirmar.
+// link em public/fotos/CREDITOS.md. NÃO são trabalhos da Fatto3 até o cliente confirmar.
 
-const AVISO = "[Mockup] Texto de exemplo para testar o layout. Este projeto é fictício e não faz parte do portfólio real da FATTO.";
+const AVISO = "[Mockup] Texto de exemplo para testar o layout. Este projeto é fictício e não faz parte do portfólio real da Fatto3.";
 
 /** Arquivos que são render 3D (os demais são fotografias). */
 const RENDERS = new Set(["home-closet-do-casal-3"]);
