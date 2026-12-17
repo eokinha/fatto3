@@ -17,7 +17,7 @@ export default function SobrePage() {
       </div>
 
       <section className="mx-auto mt-20 grid max-w-[1360px] gap-8 px-6 md:grid-cols-12 md:gap-12 md:px-12">
-        <h2 className="text-[11px] tracking-[0.3em] text-muted md:col-span-3">HISTÓRIA</h2>
+        <h2 className="text-[11px] tracking-[0.3em] text-muted md:col-span-3">VISÃO GERAL</h2>
         <div className="space-y-5 text-lg md:col-span-6">
           {paginaSobre.historia.map((p, i) => (
             <p key={i}>{p}</p>

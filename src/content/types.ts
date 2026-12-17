@@ -1,5 +1,5 @@
 /**
- * Modelo de conteúdo do site FATTO.
+ * Modelo de conteúdo do site Fatto3.
  *
  * Regra: todo conteúdo editorial vive em `src/content/` como dados tipados.
  * As páginas só leem desses dados. Trocar o armazenamento (CMS, Supabase)
@@ -12,7 +12,7 @@ export type FrenteSlug = (typeof FRENTE_SLUGS)[number];
 
 export type Frente = {
   slug: FrenteSlug;
-  /** Nome de marca, ex.: "FATTO HOME". */
+  /** Nome de marca, ex.: "Fatto3 Home". */
   nome: string;
   /** Uma linha, usada em cards e metadata. */
   resumo: string;
@@ -31,7 +31,7 @@ export type Imagem = {
   largura?: number;
   altura?: number;
   legenda?: string;
-  /** true = imagem provisória (ilustração de mockup). Mostra o selo MOCKUP. */
+  /** true = foto de banco de imagens, ainda não é material confirmado do cliente. Só registro, não aparece no site. */
   mockup?: boolean;
 };
 
@@ -71,11 +71,6 @@ export type LinkSocial = { rede: string; url: string };
 export type Site = {
   nome: string;
   descricao: string;
-  /**
-   * true enquanto textos e imagens forem de mockup: mostra a faixa de aviso
-   * em todas as páginas. Só vira false quando o conteúdo do cliente entrar.
-   */
-  mockup: boolean;
   /** URL pública, sem barra final. Vem de NEXT_PUBLIC_SITE_URL. */
   url: string;
   contato: {

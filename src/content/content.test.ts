@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { etapas, frentes, getDestaques, getProjetos, isFrenteSlug, paginaHome, paginaProcesso, paginaSobre, projetos, site } from "@/content";
@@ -92,7 +92,7 @@ describe("mensagem do WhatsApp", () => {
   });
 });
 
-describe("conteúdo de mockup", () => {
+describe("conteúdo provisório do site", () => {
   const imagens = [
     ...frentes.map((f) => f.imagem),
     ...projetos.flatMap((p) => p.imagens),
@@ -101,11 +101,32 @@ describe("conteúdo de mockup", () => {
     paginaProcesso.imagem,
   ];
 
-  it("liga o aviso global enquanto o conteúdo é mockup", () => {
-    expect(site.mockup).toBe(true);
+  it("usa o nome de marca Fatto3 (com o 3) no site, nas frentes e nos textos", () => {
+    expect(site.nome).toBe("Fatto3");
+    for (const f of frentes) expect(f.nome).toMatch(/^Fatto3 /);
+    const textos = JSON.stringify([site, frentes, projetos, paginaHome, paginaSobre, paginaProcesso]);
+    expect(textos).not.toMatch(/FATTO(?!3)/);
   });
 
-  it("tem imagens que existem em public/ e estão marcadas como mockup", () => {
+  it("não mostra texto de mockup, exemplo ou rascunho de conteúdo nos dados do site", () => {
+    // O marcador interno `mockup` (registro de foto de banco de imagens) não é texto visível.
+    const visivel = JSON.stringify([site, frentes, projetos, etapas, paginaHome, paginaSobre, paginaProcesso], (k, v) => (k === "mockup" ? undefined : v));
+    expect(visivel).not.toMatch(/mockup|exemplo|fictíci|provisóri|banco de imagens|aqui entrar|a definir|a ser trocad|lorem/i);
+  });
+
+  it("não tem selo nem aviso de mockup nos componentes e páginas", () => {
+    const pastas = ["src/app", "src/components"];
+    const arquivos = (dir: string): string[] =>
+      readdirSync(join(process.cwd(), dir), { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? arquivos(join(dir, e.name)) : e.name.endsWith(".tsx") ? [join(dir, e.name)] : [],
+      );
+    for (const f of pastas.flatMap(arquivos)) {
+      const texto = readFileSync(join(process.cwd(), f), "utf8");
+      expect(texto, f).not.toMatch(/mockup|de exemplo|fictíci/i);
+    }
+  });
+
+  it("tem imagens que existem em public/ e estão registradas como foto de banco de imagens", () => {
     for (const img of imagens) {
       expect(img.mockup, img.alt).toBe(true);
       expect(img.src, img.alt).toBeTruthy();
@@ -114,12 +135,30 @@ describe("conteúdo de mockup", () => {
     }
   });
 
+  it("usa só fotos de public/fotos/ e cada uma tem crédito (autor e link) em CREDITOS.md", () => {
+    const creditos = readFileSync(join(process.cwd(), "public", "fotos", "CREDITOS.md"), "utf8");
+    expect(creditos).toMatch(/unsplash/i);
+    expect(creditos).toMatch(/não são/i);
+    for (const img of imagens) {
+      expect(img.src, img.alt).toMatch(/^\/fotos\/[\w-]+\.jpg$/);
+      const arquivo = (img.src as string).replace("/fotos/", "");
+      const linha = creditos.split("\n").find((l) => l.includes(arquivo));
+      expect(linha, `sem crédito para ${arquivo}`).toBeTruthy();
+      expect(linha, arquivo).toMatch(/https:\/\/unsplash\.com\/photos\//);
+    }
+  });
+
+  it("não deixa arquivo de public/fotos/ sem uso nem sem crédito", () => {
+    const usados = new Set(imagens.map((i) => (i.src as string).replace("/fotos/", "")));
+    const jpgs = readdirSync(join(process.cwd(), "public", "fotos")).filter((f) => f.endsWith(".jpg"));
+    for (const f of jpgs) expect(usados.has(f), `sem uso: ${f}`).toBe(true);
+  });
+
   it("tem projetos nas três frentes, todos rascunho, com 3 imagens", () => {
     for (const f of frentes) expect(getProjetos(f.slug).length).toBeGreaterThanOrEqual(3);
     for (const p of projetos) {
       expect(p.rascunho).toBe(true);
       expect(p.imagens).toHaveLength(3);
-      expect(p.resumo).toMatch(/mockup/i);
     }
     expect(getDestaques().length).toBeGreaterThanOrEqual(3);
   });
@@ -132,8 +171,4 @@ describe("conteúdo de mockup", () => {
     expect(textos).not.toMatch(/lorem ipsum/i);
   });
 
-  it("marca como mockup os textos longos de frentes, etapas e páginas", () => {
-    const longos = [...frentes.flatMap((f) => f.descricao), ...etapas.map((e) => e.descricao), ...paginaSobre.historia, ...paginaHome.manifesto.texto];
-    for (const t of longos) expect(t).toMatch(/\[Mockup\]/);
-  });
 });

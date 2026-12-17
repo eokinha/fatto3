@@ -19,7 +19,7 @@ export function PaginaLegal({ eyebrow, titulo, children }: { eyebrow: string; ti
           <p className="font-medium tracking-widest">RASCUNHO PARA REVISÃO JURÍDICA</p>
           <p className="mt-2 text-muted">
             Versão de {VERSAO_RASCUNHO}. Este texto não foi revisado por advogado, não é parecer jurídico e não garante conformidade com a LGPD ou
-            com qualquer outra lei. Os trechos entre colchetes precisam ser preenchidos pela FATTO antes da publicação.
+            com qualquer outra lei. Os trechos entre colchetes precisam ser preenchidos pela Fatto3 antes da publicação.
           </p>
         </aside>
         <div className="space-y-5 text-base leading-relaxed [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-2xl [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-2">

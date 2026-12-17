@@ -11,7 +11,7 @@ export const LIMITE_MENSAGEM = 1000;
 /** Texto da mensagem que será enviada pelo WhatsApp. */
 export function montarMensagem(p: PedidoOrcamento): string {
   const linhas = [
-    "Olá, FATTO! Gostaria de pedir um orçamento.",
+    "Olá, Fatto3! Gostaria de pedir um orçamento.",
     "",
     `Nome: ${p.nome.trim()}`,
     `Interesse: ${p.interesse.trim()}`,

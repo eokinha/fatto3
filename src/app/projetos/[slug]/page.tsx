@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SeloMockup } from "@/components/aviso-mockup";
 import { ImagemProjeto } from "@/components/imagem-projeto";
 import { TituloPagina } from "@/components/titulo-secao";
 import { getFrente, getProjeto, projetos } from "@/content";
@@ -14,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const projeto = getProjeto((await params).slug);
-  // Projetos de exemplo não devem ser indexados.
+  // Projetos em rascunho (conteúdo ainda não confirmado) não devem ser indexados.
   return projeto ? { title: projeto.titulo, description: projeto.resumo, robots: projeto.rascunho ? { index: false } : undefined } : {};
 }
 
@@ -29,23 +28,23 @@ export default async function ProjetoPage({ params }: Props) {
         {projeto.resumo}
       </TituloPagina>
 
-      {projeto.rascunho && (
-        <p className="mx-auto mb-8 flex max-w-[1360px] items-center gap-4 px-6 text-sm text-muted md:px-12">
-          <SeloMockup /> Projeto de exemplo, fictício. Textos e imagens provisórios.
-        </p>
-      )}
-
       <div className="mx-auto max-w-[1360px] px-6 md:px-12">
         <ImagemProjeto imagem={projeto.imagens[0]} proporcao="aspect-[16/9]" prioridade />
       </div>
 
       <div className="mx-auto mt-16 grid max-w-[1360px] gap-12 px-6 md:grid-cols-12 md:px-12">
-        <div className="space-y-5 md:col-span-7">
-          {projeto.descricao.map((p, i) => (
-            <p key={i} className="text-lg">{p}</p>
-          ))}
-        </div>
-        <dl className="space-y-4 border-t border-line pt-6 text-sm md:col-span-4 md:col-start-9 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        {projeto.descricao.length > 0 && (
+          <div className="space-y-5 md:col-span-7">
+            {projeto.descricao.map((p, i) => (
+              <p key={i} className="text-lg">{p}</p>
+            ))}
+          </div>
+        )}
+        <dl
+          className={`space-y-4 border-t border-line pt-6 text-sm ${
+            projeto.descricao.length > 0 ? "md:col-span-4 md:col-start-9 md:border-l md:border-t-0 md:pl-8 md:pt-0" : "md:col-span-5"
+          }`}
+        >
           {projeto.ano && <Ficha rotulo="Ano" valor={String(projeto.ano)} />}
           {projeto.local && <Ficha rotulo="Local" valor={projeto.local} />}
           <Ficha rotulo="Materiais" valor={projeto.materiais.join(", ")} />

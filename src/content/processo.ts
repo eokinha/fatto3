@@ -1,38 +1,38 @@
 import type { EtapaProcesso } from "./types";
 
-// As 8 etapas e a ordem vêm do briefing. As descrições são TEXTO DE MOCKUP (genéricas).
+// As 8 etapas e a ordem vêm do briefing. As descrições são genéricas, sem dados reais da empresa.
 const etapasBase: { titulo: string; descricao: string }[] = [
   {
     titulo: "Briefing",
-    descricao: "[Mockup] Conversa inicial para entender o espaço, a rotina, o orçamento e as expectativas. Texto de exemplo, a ser trocado pelo texto do cliente.",
+    descricao: "Conversa inicial para entender o espaço, a rotina, o orçamento e as expectativas.",
   },
   {
     titulo: "Conceito",
-    descricao: "[Mockup] Primeiras ideias de layout, materiais e atmosfera, apresentadas em referências e esboços. Texto de exemplo.",
+    descricao: "Primeiras ideias de layout, materiais e atmosfera, apresentadas em referências e esboços.",
   },
   {
     titulo: "Projeto",
-    descricao: "[Mockup] Desenvolvimento do desenho com plantas, vistas e perspectivas, revisado junto com o cliente. Texto de exemplo.",
+    descricao: "Desenvolvimento do desenho com plantas, vistas e perspectivas, revisado junto com o cliente.",
   },
   {
     titulo: "Especificação",
-    descricao: "[Mockup] Definição de acabamentos, ferragens e fornecedores, com lista de itens para compra e produção. Texto de exemplo.",
+    descricao: "Definição de acabamentos, ferragens e fornecedores, com lista de itens para compra e produção.",
   },
   {
     titulo: "Orçamento",
-    descricao: "[Mockup] Valores e prazos organizados por item, para o cliente decidir com clareza. Texto de exemplo.",
+    descricao: "Valores e prazos organizados por item, para o cliente decidir com clareza.",
   },
   {
     titulo: "Produção",
-    descricao: "[Mockup] Fabricação das peças e acompanhamento do cronograma, com avisos de cada avanço. Texto de exemplo.",
+    descricao: "Fabricação das peças e acompanhamento do cronograma, com avisos de cada avanço.",
   },
   {
     titulo: "Montagem",
-    descricao: "[Mockup] Entrega e instalação no local, com conferência de medidas e ajustes finais. Texto de exemplo.",
+    descricao: "Entrega e instalação no local, com conferência de medidas e ajustes finais.",
   },
   {
     titulo: "Pós-venda",
-    descricao: "[Mockup] Acompanhamento depois da entrega, com orientações de uso e cuidados. Texto de exemplo.",
+    descricao: "Acompanhamento depois da entrega, com orientações de uso e cuidados.",
   },
 ];
 
